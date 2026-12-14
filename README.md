@@ -5,7 +5,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/ci.yml/badge.svg)](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/codeql.yml/badge.svg)](https://github.com/dpuse/dpuse-connector-local-files/security/code-scanning)
-![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdpuse%2Fdpuse-connector-local-files%2Fmain%2Fcode-health-reports%2Fvitest%2Fbadge.json)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dpuse_dpuse-connector-local-files&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dpuse_dpuse-connector-local-files)
 [![DPUse version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.dpuse.app%2Fconfigs%2Fdpuse-connector-local-files&query=%24.data.version&prefix=v&label=DPUse&color=blue)](https://github.com/dpuse/dpuse-connector-local-files/releases/latest)
 
@@ -31,11 +30,11 @@ Reads files straight from folders you choose on your computer. Nothing is copied
 
 Connectors conform to a unified interface contract by implementing a specific subset of standard actions. These standardised actions allow the DPUse application to interact with any underlying data source in the same way, enabling Connectors to be built independently and loaded dynamically at runtime.
 
-This connector does not yet implement any read or write actions, so its type cannot be determined. Connectors function as a Source (read-only), a Destination (write-only), or Bidirectional (read/write), depending on the actions they support. The table below lists all connector actions and highlights those supported by this connector.
+This connector is a Source connector that supports only read actions. Connectors can also function as a Destination (write-only) or Bidirectional (read/write), depending on the actions they support. The table below lists all connector actions and highlights those supported by this connector.
 
 | Action                        | Supported |
 | :---------------------------- | :-------: |
-| Audit Object Content          |           |
+| Audit Object Content          |     ✓     |
 | Close Store                   |           |
 | Create Folder                 |           |
 | Create Object                 |           |
@@ -44,19 +43,19 @@ This connector does not yet implement any read or write actions, so its type can
 | Drop Object                   |           |
 | Find Object                   |           |
 | Get Info                      |           |
-| Get Object                    |           |
-| Get Readable Stream           |           |
+| Get Object                    |     ✓     |
+| Get Readable Stream           |     ✓     |
 | Get Record                    |           |
-| Index Object Structure        |           |
-| List Nodes                    |           |
-| List Object Structure Entries |           |
+| Index Object Structure        |     ✓     |
+| List Nodes                    |     ✓     |
+| List Object Structure Entries |     ✓     |
 | Load Object Records           |           |
 | Open Store                    |           |
-| Preview Object                |           |
+| Preview Object                |     ✓     |
 | Query Records                 |           |
 | Remove Records                |           |
 | Rename Node                   |           |
-| Retrieve Records              |           |
+| Retrieve Records              |     ✓     |
 | Upsert Records                |           |
 | Write Object Content          |           |
 
@@ -94,14 +93,17 @@ Every release is listed on the [Releases](https://github.com/dpuse/dpuse-connect
 
 License data is updated each time `npm run document` is run, using [CycloneDX](https://github.com/CycloneDX/cyclonedx-node-npm). The following table lists every package whose code, styles or assets are included in this project's build, as recorded by the build itself. Modules loaded at run time are not included; each documents its own. These dependencies have been checked and confirmed to use MIT, all of which allow commercial use. All are used as published. Where the build has to adjust a dependency so it can be bundled, the adjustment only affects how its files are located and loaded, never what the code does. Developers cloning this repository should independently verify development dependencies.
 
-| Dependency | Version | License(s) | Document |
-| :--------- | :-----: | :--------- | :------- |
+| Dependency                                                   | Version | License(s) | Document                                                              |
+| :----------------------------------------------------------- | :-----: | :--------- | :-------------------------------------------------------------------- |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) | 1.0.277 | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.277-LICENSE.txt) |
+| [valibot](https://github.com/open-circle/valibot)            |  1.6.0  | MIT        | [LICENSE](licenses/downloads/valibot@1.6.0-LICENSE.txt)               |
 
 ### Dependency Tree
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-None.
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.277 — this month: 2026-12-14
+    - **[valibot](https://github.com/open-circle/valibot)** 1.6.0 — this month: 2026-12-04
 
 <!-- DEPENDENCY_LICENSES_END -->
 
@@ -113,11 +115,12 @@ This report is updated with each release, from the bundle the release builds, us
 
 _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not generate source maps for CSS._
 
-| Chunk/Module/File                                           | Composition                                                                              |
-| :---------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| **dist/dpuse-connector-local-files.es.js**                     | 61&nbsp;B&nbsp;·&nbsp;gzip&nbsp;81&nbsp;B&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
-| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts                      | `██████░░░░░░░░░░░░░░`&nbsp;29.5%&nbsp;·&nbsp;18&nbsp;B                                  |
-| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON) | `██████████████░░░░░░`&nbsp;70.5%&nbsp;·&nbsp;43&nbsp;B                                  |
+| Chunk/Module/File                                                     | Composition                                                                                    |
+| :-------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **dist/dpuse-connector-local-files.es.js**                            | 54.6&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;12.4&nbsp;kB&nbsp;·&nbsp;100.0%&nbsp;of&nbsp;the&nbsp;build |
+| &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js | `████████████████░░░░`&nbsp;79.8%&nbsp;·&nbsp;43.6&nbsp;kB                                     |
+| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts                                | `██░░░░░░░░░░░░░░░░░░`&nbsp;11.1%&nbsp;·&nbsp;6.0&nbsp;kB                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON)           | `██░░░░░░░░░░░░░░░░░░`&nbsp;9.2%&nbsp;·&nbsp;5.0&nbsp;kB                                       |
 
 Bars show each row's share of its output file.
 
@@ -133,35 +136,35 @@ This section is updated each time `npm run document` is run. Settings come from 
 
 ### Testing
 
-| Check                | Status | What it does                                                                                                                                                                                      |
-| :------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Check                | Status | What it does                                                                                                                                                                                         |
+| :------------------- | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit tests           | ✅ On  | [Vitest](https://vitest.dev) runs the unit tests. Part of the [CI workflow](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Property-based tests | ❌ Off | [fast-check](https://fast-check.dev) runs many random inputs per test to find edge cases, alongside the unit tests.                                                                               |
-| Test coverage        | ✅ On  | [Vitest's V8 coverage](https://vitest.dev/guide/coverage) measures the share of source lines the unit tests run.                                                                                  |
+| Property-based tests | ❌ Off | [fast-check](https://fast-check.dev) runs many random inputs per test to find edge cases, alongside the unit tests.                                                                                  |
+| Test coverage        | ✅ On  | [Vitest's V8 coverage](https://vitest.dev/guide/coverage) measures the share of source lines the unit tests run.                                                                                     |
 
 ### Code Quality
 
-| Check         | Status | What it does                                                                                                                                                                                                                                                                                                              |
-| :------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Check         | Status | What it does                                                                                                                                                                                                                                                                                                                 |
+| :------------ | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linting       | ✅ On  | [ESLint](https://eslint.org) checks the code for errors and style problems, and the [TypeScript](https://www.typescriptlang.org/) compiler type-checks the whole project. Part of the [CI workflow](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Code analysis | ✅ On  | [SonarCloud](https://sonarcloud.io) checks every push for bugs, code smells and vulnerabilities.                                                                                                                                                                                                                          |
+| Code analysis | ✅ On  | [SonarCloud](https://sonarcloud.io) checks every push for bugs, code smells and vulnerabilities.                                                                                                                                                                                                                             |
 
 ### Security Analysis
 
 | Check           | Status | What it does                                                                                                                                                                                                      |
 | :-------------- | :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Push protection | ✅ On  | [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations) blocks pushes that contain credentials.                                     |
+| Push protection | ❌ Off | [GitHub push protection](https://docs.github.com/en/code-security/secret-scanning/push-protection-for-repositories-and-organizations) blocks pushes that contain credentials.                                     |
 | Static analysis | ✅ On  | [GitHub CodeQL](https://codeql.github.com) scans GitHub Actions and JavaScript/TypeScript for security vulnerabilities, using the extended security queries, on every push and pull request to `main` and weekly. |
-| Secret scanning | ✅ On  | [GitHub secret scanning](https://docs.github.com/en/code-security/secret-scanning) detects credentials, such as API keys and tokens, committed to the repository.                                                 |
+| Secret scanning | ❌ Off | [GitHub secret scanning](https://docs.github.com/en/code-security/secret-scanning) detects credentials, such as API keys and tokens, committed to the repository.                                                 |
 
 ### Dependencies
 
-| Check               | Status | What it does                                                                                                                                                                                                                                                                                                                    |
-| :------------------ | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Check               | Status | What it does                                                                                                                                                                                                                                                                                                                       |
+| :------------------ | :----- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vulnerability audit | ✅ On  | [npm audit](https://docs.npmjs.com/cli/commands/npm-audit) fails when a shipped dependency has any known vulnerability, or a development dependency has a high or critical one. Part of the [CI workflow](https://github.com/dpuse/dpuse-connector-local-files/actions/workflows/ci.yml) on every push and pull request to `main`. |
-| Supply chain risk   | ✅ On  | [Socket.dev](https://socket.dev) flags malicious packages, typosquatting and suspicious behaviour that may not yet have a CVE.                                                                                                                                                                                                  |
-| Security alerts     | ✅ On  | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) alerts when a dependency has a known vulnerability, using the GitHub Advisory Database.                                                                                                                                                                |
-| Dependency updates  | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) can open pull requests for new and vulnerable dependency versions. Dependencies are updated by hand with `npm run check` instead.                                                                                                                      |
+| Supply chain risk   | ✅ On  | [Socket.dev](https://socket.dev) flags malicious packages, typosquatting and suspicious behaviour that may not yet have a CVE.                                                                                                                                                                                                     |
+| Security alerts     | ✅ On  | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) alerts when a dependency has a known vulnerability, using the GitHub Advisory Database.                                                                                                                                                                   |
+| Dependency updates  | ❌ Off | [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot) can open pull requests for new and vulnerable dependency versions. Dependencies are updated by hand with `npm run check` instead.                                                                                                                         |
 
 ### OpenSSF 🚧
 
@@ -171,7 +174,7 @@ This project is working towards the [OpenSSF Best Practices](https://www.bestpra
 
 ### Reporting Vulnerabilities
 
-Please do not open public GitHub issues for security vulnerabilities. Use [GitHub private vulnerability reporting](https://github.com/dpuse/dpuse-connector-local-files/security/advisories/new) instead. See [SECURITY.md](./SECURITY.md) for the full disclosure policy, contact details, and expected response times.
+Please do not open public GitHub issues for security vulnerabilities. See [SECURITY.md](./SECURITY.md) for how to report one privately, the full disclosure policy, and expected response times.
 
 <!-- QUALITY_SECURITY_END -->
 
