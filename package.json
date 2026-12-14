@@ -1,0 +1,80 @@
+{
+    "name": "@dpuse/dpuse-connector-local-files",
+    "version": "1.0.0",
+    "private": false,
+    "description": "Reads files straight from folders on your computer, in Chrome and Edge.",
+    "license": "MIT",
+    "author": "Jonathan Terrell <terrell.jm@gmail.com>",
+    "type": "module",
+    "sideEffects": false,
+    "homepage": "https://www.dpuse.app",
+    "bugs": {
+        "url": "https://github.com/dpuse/dpuse-connector-local-files/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dpuse/dpuse-connector-local-files.git"
+    },
+    "module": "./dist/dpuse-connector-local-files.es.js",
+    "types": "./dist/types/src/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/types/src/index.d.ts",
+            "import": "./dist/dpuse-connector-local-files.es.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=26",
+        "npm": ">=12"
+    },
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": ">=26",
+            "onFail": "error"
+        },
+        "packageManager": {
+            "name": "npm",
+            "version": ">=12",
+            "onFail": "error"
+        }
+    },
+    "prettier": "@dpuse/dpuse-development/prettierrc",
+    "allowScripts": {
+        "fsevents@2.3.3": true,
+        "esbuild@0.28.2": true,
+        "workerd@1.20261208.1": true
+    },
+    "scripts": {
+        "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
+        "build": "node -e \"import('@dpuse/dpuse-development').then(m => m.buildProject())\"",
+        "check": "node -e \"import('@dpuse/dpuse-development').then(m => m.checkProject())\"",
+        "document": "node -e \"import('@dpuse/dpuse-development').then(m => m.documentProject('MIT'))\"",
+        "format": "node -e \"import('@dpuse/dpuse-development').then(m => m.formatCode())\"",
+        "lint": "node -e \"import('@dpuse/dpuse-development').then(m => m.lintCode())\"",
+        "release": "npm run build && npm run document && npm run sync && node -e \"import('@dpuse/dpuse-development').then(m => m.triggerGitHubRelease())\"",
+        "sync": "node -e \"import('@dpuse/dpuse-development').then(m => m.syncProjectWithGitHub())\"",
+        "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
+    },
+    "dependencies": {
+        "@dpuse/dpuse-shared": "^1.0.277"
+    },
+    "devDependencies": {
+        "@dpuse/dpuse-development": "^1.1.117",
+        "@dpuse/eslint-config-dpuse": "^1.1.111",
+        "@types/node": "^26.6.12",
+        "@types/trusted-types": "^2.0.7",
+        "@vitest/coverage-v8": "^5.1.2",
+        "eslint": "^10.17.0",
+        "prettier": "^3.10.3",
+        "sonda": "^0.14.0",
+        "typescript": "^6.0.3",
+        "vite": "^8.4.3",
+        "vite-plugin-dts": "^5.1.2",
+        "vitest": "^5.1.2",
+        "wrangler": "^4.173.1"
+    }
+}
