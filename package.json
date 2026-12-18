@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-local-files",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "private": false,
     "description": "Reads files straight from folders on your computer, in Chrome and Edge.",
     "license": "MIT",
