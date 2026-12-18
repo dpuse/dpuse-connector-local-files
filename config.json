@@ -1,7 +1,7 @@
 {
     "id": "dpuse-connector-local-files",
     "label": {
-        "en": "Local Files"
+        "en": "DPUse Local Files (OPFS)"
     },
     "description": {
         "en": "Reads files straight from folders you choose on your computer. Nothing is copied, so DPUse always reads the files as they are now. Works in Chrome and Edge, which may ask you to allow access again after you close the tab."
@@ -39,5 +39,5 @@
     "vendorAccountURL": null,
     "vendorDocumentationURL": null,
     "vendorHomeURL": null,
-    "version": "1.0.3"
+    "version": "1.0.4"
 }
