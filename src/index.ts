@@ -9,7 +9,7 @@ import type { IndexObjectStructureOptions, ListNodesOptions, ListNodesResult } f
 import { listLocalFolders, listObjectStructureEntriesWithParser, loadTool, queryLocalFolderAccess } from '@dpuse/dpuse-shared';
 import type { ListObjectStructureEntriesOptions, ListStructureEntriesResult, LocalFolder } from '@dpuse/dpuse-shared';
 import { normalizeToError, readTableSchema, resolveRequestSignal, retrieveRecordsWithParser } from '@dpuse/dpuse-shared';
-import type { ParsedRecordsChunk, PreviewObjectOptions, PreviewObjectResult, RetrieveRecordsOptions } from '@dpuse/dpuse-shared';
+import type { PreviewObjectOptions, PreviewObjectResult, RetrieveRecordsChunk, RetrieveRecordsOptions } from '@dpuse/dpuse-shared';
 import type { RetrieveRecordsSummary, StructureIndex, ToolConfig } from '@dpuse/dpuse-shared';
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ export class Connector implements ConnectorInterface {
     }
 
     // Retrieves all records from the object node, with the tool that read its preview.
-    async *retrieveRecords(options: RetrieveRecordsOptions): AsyncGenerator<ParsedRecordsChunk, RetrieveRecordsSummary, undefined> {
+    async *retrieveRecords(options: RetrieveRecordsOptions): AsyncGenerator<RetrieveRecordsChunk, RetrieveRecordsSummary, undefined> {
         const signal = resolveRequestSignal(options);
 
         try {
