@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-local-files",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "private": false,
     "description": "Reads files straight from folders on your computer, in Chrome and Edge.",
     "license": "MIT",
@@ -60,7 +60,7 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.293"
+        "@dpuse/dpuse-shared": "^1.0.294"
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.127",
