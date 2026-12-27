@@ -36,11 +36,9 @@ const DESCRIBED_FILE_ICON_DARK = buildDescribedFileIcon('#a1a1aa', '#4ade80');
 // The browser may forget the user's permission, e.g. when the tab is closed. Only the app can ask for it again, because
 // the request needs a click, so a read without it fails with an 'accessNeeded' node error that the app answers.
 export class Connector implements ConnectorInterface {
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.toolConfigs = toolConfigs;
     }
 
@@ -55,8 +53,6 @@ export class Connector implements ConnectorInterface {
             const file = await openFile(options.path, signal);
             const requestWaitDuration = performance.now() - requestStartedAt; // Finding the resource and opening the file are waiting for data.
             return await auditObjectContentWithParser({
-                completeStreamAudit: this.connectorUtilities.completeStreamAudit,
-                constructColumnAuditor: this.connectorUtilities.constructColumnAuditor,
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 onProgress: chunk,
                 options,
@@ -160,7 +156,6 @@ export class Connector implements ConnectorInterface {
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 declaredReadingConfig,
                 filePreview,
-                inferDataTypes: this.connectorUtilities.inferDataTypes,
                 readingChoiceConfig: {
                     dataFormatId: options.dataFormatId,
                     encodingId: options.encodingId,
