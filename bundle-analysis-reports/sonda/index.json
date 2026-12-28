@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.15.0",
-    "generatedAt": "2026-12-28T10:19:57.611Z",
+    "generatedAt": "2026-12-28T13:58:53.463Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -31,7 +31,7 @@
       "name": "dist/dpuse-connector-local-files.es.js",
       "type": "script",
       "uncompressed": 59674,
-      "gzip": 13870,
+      "gzip": 13869,
       "brotli": 0
     },
     {
@@ -47,7 +47,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 48607,
-      "gzip": 11532,
+      "gzip": 11531,
       "brotli": 0,
       "parent": "dist/dpuse-connector-local-files.es.js"
     },
