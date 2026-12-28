@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "0.14.0",
-    "generatedAt": "2026-12-27T15:52:06.462Z",
+    "version": "0.15.0",
+    "generatedAt": "2026-12-28T10:19:57.611Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 4958,
-      "gzip": 169,
+      "uncompressed": 5043,
+      "gzip": 173,
       "brotli": 0,
       "parent": "dist/dpuse-connector-local-files.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-local-files.es.js",
       "type": "script",
-      "uncompressed": 57792,
-      "gzip": 13338,
+      "uncompressed": 59674,
+      "gzip": 13870,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 84844
+      "uncompressed": 88382
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 46868,
-      "gzip": 11018,
+      "uncompressed": 48607,
+      "gzip": 11532,
       "brotli": 0,
       "parent": "dist/dpuse-connector-local-files.es.js"
     },
@@ -56,15 +56,15 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 10757
+      "uncompressed": 10826
     },
     {
       "kind": "chunk",
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 5966,
-      "gzip": 2151,
+      "uncompressed": 6024,
+      "gzip": 2165,
       "brotli": 0,
       "parent": "dist/dpuse-connector-local-files.es.js"
     }
